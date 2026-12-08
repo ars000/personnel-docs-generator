@@ -448,8 +448,6 @@ def prepare_distribution(src: Path) -> None:
     document = docx.Document(str(src))
     counter = Counter()
     pars = document.paragraphs
-    worker_style_p_pr = copy.deepcopy(pars[5]._p.pPr) if pars[5]._p.pPr is not None else None
-
     # ---- шапка работодателя: адрес в две строки (после города)
     counter.apply(document, "распр: полное название",
                   r"Общество с ограниченной ответственностью\s*«\s*ДЕМО СТРОЙ\s*»",
@@ -508,7 +506,7 @@ def prepare_distribution(src: Path) -> None:
     )
     counter.counts["Я, ФИО"] = n
 
-    apply_distribution_worker_block_layout(document, style_p_pr=worker_style_p_pr)
+    apply_distribution_worker_block_layout(document)
     from app.docx_engine import _distribution_worker_block_paragraphs
     worker_block = _distribution_worker_block_paragraphs(document)
     if len(worker_block) != 8:

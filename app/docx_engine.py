@@ -747,7 +747,7 @@ def remove_empty_body_paragraphs(document: _Document) -> int:
     return removed
 
 
-def apply_distribution_worker_block_layout(document: _Document, *, style_p_pr=None) -> None:
+def apply_distribution_worker_block_layout(document: _Document) -> None:
     """Одинаковая ширина строк: табуляция с лидером «_»; межстрочный интервал как у шапки."""
     block = _distribution_worker_block_paragraphs(document)
     if len(block) not in (7, 8):
@@ -760,15 +760,10 @@ def apply_distribution_worker_block_layout(document: _Document, *, style_p_pr=No
                 if child.tag == qn(tag):
                     p_pr.remove(child)
         _worker_line_spacing(p_pr)
-        if style_p_pr is not None:
-            ind = style_p_pr.find(qn("w:ind"))
-            if ind is not None:
-                p_pr.append(copy.deepcopy(ind))
-        else:
-            ind = OxmlElement("w:ind")
-            ind.set(qn("w:left"), "-142")
-            ind.set(qn("w:firstLine"), "142")
-            p_pr.append(ind)
+        ind = OxmlElement("w:ind")
+        ind.set(qn("w:left"), "0")
+        ind.set(qn("w:firstLine"), "0")
+        p_pr.append(ind)
         jc = OxmlElement("w:jc")
         jc.set(qn("w:val"), "left")
         p_pr.append(jc)
