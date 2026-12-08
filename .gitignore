@@ -1,0 +1,29 @@
+# ---- Персональные данные: НИКОГДА не коммитим ----
+# списки работников
+*.csv
+!example_workers.csv
+employers.json
+settings.json
+**/AgreementDocs/
+*.xlsx
+*.xls
+# готовые документы
+Согласия/
+output/
+out/
+output_test/
+output_test2/
+# шаблоны Word — только локально (оригиналы часто с реквизитами/ПДн, в git не кладём)
+templates/
+templates_ready/
+# временные файлы Word
+~$*.docx
+
+# ---- Сборка и окружение ----
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,41 @@
+---
+description: Локальные Word-шаблоны, prepare_templates и сборка exe (не в git)
+globs: build.ps1,tools/prepare_templates.py,tools/extract_templates_from_exe.py,tools/labor_template.py,tools/finalize_labor_ready.py
+alwaysApply: false
+---
+
+# Шаблоны Word (только локально)
+
+`templates/` и `templates_ready/` в `.gitignore` — **никогда не коммитить** и не восстанавливать docx из истории git в репозиторий.
+
+## Канонические исходники (`templates/`)
+
+Имена для полного `prepare_templates.py` (все три обязательны):
+
+- `Согласие на обраб.персон.данных.docx`
+- `Согласие на распростр.перс.дан..docx`
+- `ТД_трудовой_договор.docx`
+
+Это **макеты с разметкой** под замену (красный текст, фиксированная структура абзацев). Готовые согласия с ФИО (`*_Согласие_на_обраб_*` и т. п.) — **не подходят** как источник: `prepare_templates.py` на них падает.
+
+В git в `prepare_templates.py` / `labor_template.py` зашиты **вымышленные** строки макета (ООО «ДЕМО СТРОЙ», демо-ИНН/ФИО). Локальные `templates/*.docx` должны совпадать с ними для успешного prepare, либо правьте скрипты только у себя и **не коммитьте** реальные реквизиты.
+
+## `templates_ready/`
+
+- Выход `prepare_templates.py`: `consent_processing.docx`, `consent_distribution.docx`, `labor_contract.docx`.
+- Можно править в Word; плейсхолдеры `{{KEY}}` должны оставаться целыми.
+- Трудовой: после правок XML/таблиц — `python tools/finalize_labor_ready.py` или полный prepare через `tools/labor_template.py`.
+
+## `build.ps1`
+
+1. Если в `templates/` есть **все три** канонических файла → `python tools/prepare_templates.py`.
+2. Иначе, если в `templates_ready/` уже три готовых docx → пропуск prepare.
+3. Иначе, если есть `dist/AgreementDocs.exe` → `python tools/extract_templates_from_exe.py`.
+4. Иначе — ошибка с подсказкой.
+
+Не менять сборку так, чтобы снова **требовать** шаблоны из git.
+
+## Агенту
+
+- Не добавлять docx в коммиты и не предлагать «вернуть шаблоны в репозиторий».
+- При ошибке prepare — проверить имена файлов и что это макеты, а не заполненные согласия.

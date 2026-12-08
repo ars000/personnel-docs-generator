@@ -1,0 +1,46 @@
+---
+description: Согласия на обработку и распространение ПДн — шапки, адреса, имена файлов
+globs: app/generator.py,app/docx_engine.py,app/employers.py,app/doc_kinds.py,tools/prepare_templates.py
+alwaysApply: false
+---
+
+# Согласия ПДн (обработка и распространение)
+
+Шаблоны: локальные `templates_ready/consent_processing.docx`, `consent_distribution.docx`. Подготовка — `tools/prepare_templates.py`.
+
+## Имена выходных файлов
+
+- `ФАМИЛИЯ_ИМЯ_Согласие_на_обраб_ПД.docx`
+- `ФАМИЛИЯ_ИМЯ_Согласие_на_распростр_ПД.docx`
+
+Суффиксы — `app/doc_kinds.py` (`file_suffix`).
+
+## Согласие на распространение — шапка работодателя
+
+- `{{EMPLOYER_NAME_HEADER}}` — полное наименование **без** повторения краткого в скобках (`strip_parenthetical_short` в `app/employers.py`).
+- Адрес в две строки: `split_address_before_street` / `split_employer_address` — перенос **перед** улицей/проспектом (`ул`, `ул.`, `пр-кт`, `Пр-кт`, `пр.`, `просп.`). Та же логика для `DIST_ADDRESS_LINE1` / `DIST_ADDRESS_LINE2` (адрес регистрации работника).
+- В тексте согласия в реквизитах работодателя не дублировать `(Наименование)` после полного названия.
+
+## Согласие на обработку — шапка (таблица 2×1, две копии в файле)
+
+Плейсхолдеры: `{{PROCESSING_HEADER_LINE1}}`, `{{PROCESSING_HEADER_LINE2}}`. Контекст — `processing_consent_header_lines` + `Worker.fio_imported` (регистр ФИО как в импорте).
+
+**Содержимое**
+
+- Строка 1 (ячейка 1): работодатель.
+  - **ООО:** одна строка, `employer_consent_header_name` (заглавные, без краткого в скобках).
+  - **ИП:** две visual-строки в одной ячейке: «Индивидуальный предприниматель» + перенос + ФИО предпринимателя (`entrepreneur_fio_title`, без капса).
+- Строка 2 (ячейка 2): ФИО работника (`fio_imported`).
+
+**Оформление** — после подстановки данных `format_processing_header_tables` в `app/docx_engine.py` (нужен `PROCESSING_EMPLOYER_ORG_KIND` в контексте):
+
+- Выравнивание по центру, Times New Roman.
+- ООО, строка работодателя: **11 пт**, жирный.
+- ИП, блок работодателя: **12 пт**, не жирный; перенос между статусом и ФИО.
+- ФИО работника: **12 пт**, не жирный.
+
+Строка подписи внизу — по-прежнему `{{SIGN_NAME}}` (фамилия и инициалы), не путать со шапкой.
+
+## После правок шаблона
+
+Пересобрать `templates_ready` из `templates/` (`python tools/prepare_templates.py`) или точечно поправить docx локально; для шапки обработки вызвать `prepare_processing_header_tables` из `prepare_templates.py`.

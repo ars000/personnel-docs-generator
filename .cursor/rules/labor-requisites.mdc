@@ -1,0 +1,32 @@
+---
+description: Реквизиты и подписи в трудовом договоре (п. 11) — метки, адреса, роль
+globs: app/labor_*.py,app/docx_engine.py,app/labor_requisites_format.py,tools/labor_template.py,tools/finalize_labor_ready.py
+alwaysApply: false
+---
+
+# Реквизиты трудового договора
+
+Источник правды: `build_labor_context` + `format_labor_requisites_section`; шаблон Word — локальный `templates_ready/labor_contract.docx` (не в git).
+
+## Метки
+
+- После лейбла всегда пробел: `ИНН: `, `КПП: `, `ОГРН: `/`ОГРИП: `, `Р/С № `, `БИК: `, `К/С `, `выдан: `, адреса.
+- В паспорте: `код подр:`, не `код подразделения:`.
+
+## Работодатель
+
+- ООО: `Юридический адрес: …`; роль подписи — `{{EMPLOYER_SIGN_ROLE}}` → «Генеральный директор».
+- ИП: `Адрес регистрации по месту жительства: …`; ОГРИП вместо ОГРН; пустой КПП убрать; роль → «Индивидуальный предприниматель».
+- Роль подписи всегда через `_apply_sign_role` + `scrub_literal_placeholder` (не оставлять сырой `{{EMPLOYER_SIGN_ROLE}}` в XML).
+- Строки адреса/КПП/ОГРН — через `EMPLOYER_ADDRESS_LINE`, `EMPLOYER_KPP_LINE`, `EMPLOYER_OGRN_LINE`, не разбивать на ADDR_PART*.
+- Преамбула ООО: жирным только наименование и ФИО директора в род. п.; фразы «в лице генерального директора» и «действующего на основании устава» — обычным (`EMPLOYER_DIRECTOR_ROLE`, `EMPLOYER_PREAMBLE_USTAV`).
+
+## Работник
+
+- Не РФ: `Адрес регистрации по месту пребывания: …`
+- РФ (`Россия` / `Российская Федерация` / `РФ`): `Адрес регистрации по месту жительства: …`
+- Полная строка — `WORKER_ADDRESS_LINE`.
+
+## После правок шаблона
+
+Переприменить плейсхолдеры: `python tools/finalize_labor_ready.py` (или полный `prepare` из `tools/labor_template.py`).
