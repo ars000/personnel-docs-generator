@@ -30,7 +30,7 @@ alwaysApply: false
 
 1. Если в `templates/` есть **все три** канонических файла → `python tools/prepare_templates.py`.
 2. Иначе, если в `templates_ready/` уже три готовых docx → пропуск prepare.
-3. Иначе, если есть `dist/AgreementDocs.exe` → `python tools/extract_templates_from_exe.py`.
+3. Иначе, если есть `dist/PersonnelDocs.exe` → `python tools/extract_templates_from_exe.py`.
 4. Иначе — ошибка с подсказкой.
 
 Не менять сборку так, чтобы снова **требовать** шаблоны из git.

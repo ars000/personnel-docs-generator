@@ -1,4 +1,4 @@
-"""Достать templates_ready\\*.docx из собранного dist\\AgreementDocs.exe (если нет локальной папки)."""
+"""Достать templates_ready\\*.docx из собранного dist\\PersonnelDocs.exe (если нет локальной папки)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXE = ROOT / "dist" / "AgreementDocs.exe"
+EXE = ROOT / "dist" / "PersonnelDocs.exe"
 OUT = ROOT / "templates_ready"
 NAMES = ("consent_processing.docx", "consent_distribution.docx", "labor_contract.docx")
 

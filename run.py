@@ -1,4 +1,4 @@
-"""Запуск приложения: python run.py (или собранный AgreementDocs.exe)."""
+"""Запуск приложения: python run.py (или собранный PersonnelDocs.exe)."""
 
 from app.ui import run
 

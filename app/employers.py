@@ -1,4 +1,4 @@
-"""Работодатели: хранение в JSON (%APPDATA%\\AgreementDocs\\employers.json) и импорт из файла."""
+"""Работодатели: хранение в JSON (%APPDATA%\\PersonnelDocs\\employers.json) и импорт из файла."""
 
 from __future__ import annotations
 

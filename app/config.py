@@ -1,7 +1,7 @@
 """Пути и пользовательские настройки.
 
 Все данные приложения (работодатели, настройки) лежат в папке пользователя
-``%APPDATA%\\AgreementDocs`` - вне проекта, чтобы они не попали в git/архивы.
+``%APPDATA%\\PersonnelDocs`` - вне проекта, чтобы они не попали в git/архивы.
 Данные работников приложение на диск не сохраняет.
 """
 
@@ -13,7 +13,8 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-APP_NAME = "AgreementDocs"
+APP_NAME = "PersonnelDocs"
+LEGACY_APP_NAME = "AgreementDocs"
 
 
 def is_frozen() -> bool:
@@ -41,9 +42,25 @@ def templates_dir() -> Path:
     return bundle_dir() / "templates_ready"
 
 
+def _migrate_legacy_data_dir(base: Path, path: Path) -> None:
+    legacy = base / LEGACY_APP_NAME
+    if path.exists() or not legacy.is_dir():
+        return
+    try:
+        legacy.rename(path)
+    except OSError:
+        path.mkdir(parents=True, exist_ok=True)
+        for item in legacy.iterdir():
+            dest = path / item.name
+            if dest.exists():
+                continue
+            item.replace(dest)
+
+
 def data_dir() -> Path:
-    base = os.environ.get("APPDATA") or str(Path.home())
-    path = Path(base) / APP_NAME
+    base = Path(os.environ.get("APPDATA") or str(Path.home()))
+    path = base / APP_NAME
+    _migrate_legacy_data_dir(base, path)
     path.mkdir(parents=True, exist_ok=True)
     return path
 

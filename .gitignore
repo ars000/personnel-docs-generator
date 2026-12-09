@@ -4,6 +4,7 @@
 !example_workers.csv
 employers.json
 settings.json
+**/PersonnelDocs/
 **/AgreementDocs/
 *.xlsx
 *.xls

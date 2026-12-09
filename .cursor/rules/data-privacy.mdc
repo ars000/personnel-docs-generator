@@ -3,7 +3,7 @@ description: Конфиденциальность ПДн и работодате
 alwaysApply: true
 ---
 
-# Безопасность данных (AgreementDocs)
+# Безопасность данных (PersonnelDocs)
 
 ## Запрещено
 
@@ -16,7 +16,7 @@ alwaysApply: true
 ## Разрешено и обязательно
 
 - Данные работников — только в RAM на время сессии; после закрытия приложения — не оставлять.
-- Данные работодателей — только `data_dir()` (`%APPDATA%\AgreementDocs\employers.json` и `settings.json`).
+- Данные работодателей — только `data_dir()` (`%APPDATA%\PersonnelDocs\employers.json` и `settings.json`).
 - Шаблоны — только локально: `templates/`, `templates_ready/`, рядом с .exe.
 - При ревью кода проверять: нет `requests`/`httpx`/`urllib` для пользовательского контента; нет записи workers в JSON/SQLite.
 

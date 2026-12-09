@@ -200,7 +200,7 @@ def install_clipboard_text(text: tk.Text) -> None:
 class App(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"Согласия на обработку ПДн  v{__version__}")
+        self.title(f"PersonnelDocs — кадровые документы  v{__version__}")
         width = min(1060, self.winfo_screenwidth() - 60)
         height = min(840, self.winfo_screenheight() - 100)
         self.geometry(f"{width}x{height}+30+20")
